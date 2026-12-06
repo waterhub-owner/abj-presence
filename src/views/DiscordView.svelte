@@ -7,9 +7,9 @@
 
   const emptyDraft: DiscordConfig = {
     applicationId: '',
-    activityName: 'Grand Theft Auto VI',
-    details: 'Playing Grand Theft Auto VI',
-    state: 'Vice City, Leonida',
+    activityName: 'Example Game',
+    details: 'Playing Example Game',
+    state: 'In a session',
     largeImage: '',
     largeText: '',
     smallImage: '',
@@ -33,9 +33,9 @@
 
   const savedApplicationId = $derived(app.config?.gameIdentity.discord.applicationId ?? '');
 
-  const previewName = $derived(draft.activityName.trim() || 'Grand Theft Auto VI');
-  const previewDetails = $derived(draft.details.trim() || 'Playing Grand Theft Auto VI');
-  const previewState = $derived(draft.state.trim() || 'Vice City, Leonida');
+  const previewName = $derived(draft.activityName.trim() || 'Example Game');
+  const previewDetails = $derived(draft.details.trim() || 'Playing Example Game');
+  const previewState = $derived(draft.state.trim() || 'In a session');
 
   function validate(requireId: boolean): boolean {
     validationError = null;
@@ -190,7 +190,7 @@
               class="input"
               maxlength="128"
               bind:value={draft.activityName}
-              placeholder="Grand Theft Auto VI"
+              placeholder="Example Game"
             />
           </div>
 
@@ -201,7 +201,7 @@
               class="textarea"
               maxlength="128"
               bind:value={draft.details}
-              placeholder={t("Playing Grand Theft Auto VI")}
+              placeholder={t("Playing Example Game")}
             ></textarea>
             <span class="hint">{draft.details.length}/128</span>
           </div>
@@ -213,7 +213,7 @@
               class="textarea"
               maxlength="128"
               bind:value={draft.state}
-              placeholder="Vice City, Leonida"
+              placeholder="In a session"
             ></textarea>
             <span class="hint">{draft.state.length}/128</span>
           </div>
@@ -224,7 +224,7 @@
               id="large-image"
               class="input mono"
               bind:value={draft.largeImage}
-              placeholder="gta6_logo"
+              placeholder="game_logo"
               spellcheck="false"
             />
           </div>
@@ -236,7 +236,7 @@
               class="input"
               maxlength="128"
               bind:value={draft.largeText}
-              placeholder="Grand Theft Auto VI"
+              placeholder="Example Game"
             />
           </div>
 
@@ -293,7 +293,7 @@
             />
             <span class="hint">
               When someone clicks your activity in Discord, this link opens as a button. It must
-              start with https:// and point to your GTA server (Discord invite, server page or
+              start with https:// and point to your game server (Discord invite, server page or
               launcher).
             </span>
           </div>

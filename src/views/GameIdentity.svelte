@@ -16,10 +16,18 @@
     return () => window.clearInterval(timer);
   });
 
+  function copyIdentity(identity: GameIdentityConfig): GameIdentityConfig {
+    return {
+      ...identity,
+      discord: { ...identity.discord },
+      capture: { ...identity.capture },
+    };
+  }
+
   $effect(() => {
     const config = app.config;
     if (config && !draftInitialized) {
-      draft = structuredClone(config.gameIdentity);
+      draft = copyIdentity(config.gameIdentity);
       draftInitialized = true;
     }
   });
@@ -58,7 +66,7 @@
   async function saveDraft(): Promise<void> {
     if (!draft) return;
     const saved = await app.saveIdentityConfig(draft);
-    if (saved && app.config) draft = structuredClone(app.config.gameIdentity);
+    if (saved && app.config) draft = copyIdentity(app.config.gameIdentity);
   }
 </script>
 
@@ -121,9 +129,9 @@
       <div class="hero-copy">
         <div class="hero-kicker">
           <span class="dot {sessionActive ? 'dot-live' : identity?.enabled ? 'dot-accent' : ''}"></span>
-          {identity?.identityId ?? 'abj.gta6'}
+          {identity?.identityId ?? 'abj.example'}
         </div>
-        <h2 class="hero-title">{identity?.gameName ?? 'Grand Theft Auto VI'}</h2>
+        <h2 class="hero-title">{identity?.gameName ?? 'Example Game'}</h2>
         <p class="hero-description">
           {#if sessionActive}
             Session running for {identity?.processName}. Discord presence is managed by the engine
@@ -147,7 +155,7 @@
             {identity?.discordConnected ? 'connected' : 'offline'}
           </span>
           <span class="badge">
-            <Icon name="gamepad" size={10} /> {identity?.processName ?? 'game_scarlett_master.exe'}
+            <Icon name="gamepad" size={10} /> {identity?.processName ?? 'game.exe'}
             {identity?.processRunning ? `· PID ${identity.processPid}` : '· not running'}
           </span>
         </div>
@@ -357,7 +365,7 @@
                 class="input mono"
                 bind:value={draft.processName}
                 spellcheck="false"
-                placeholder="game_scarlett_master.exe"
+                placeholder="game.exe"
               />
             </div>
             <div class="field">
@@ -447,7 +455,7 @@
         {:else}
           <div class="empty-state">
             <Icon name="refresh" size={18} />
-            <span class="empty-state-title">Loading identity configuration…</span>
+            <span class="empty-state-title">{t('Loading identity configuration…')}</span>
           </div>
         {/if}
       </div>

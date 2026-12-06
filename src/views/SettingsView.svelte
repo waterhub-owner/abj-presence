@@ -158,6 +158,67 @@
     <section class="panel">
       <header class="panel-header">
         <div class="panel-heading">
+          <span class="panel-icon"><Icon name="refresh" size={14} /></span>
+          <div>
+            <h2 class="panel-title">{t('Updates')}</h2>
+            <p class="panel-caption">{t('GitHub releases')}</p>
+          </div>
+        </div>
+        <span
+          class="badge"
+          class:badge-success={app.updateInfo && !app.updateInfo.updateAvailable}
+          class:badge-info={app.updateInfo?.updateAvailable}
+        >
+          {app.updateInfo?.updateAvailable
+            ? `v${app.updateInfo.latestVersion}`
+            : app.updateInfo
+              ? t('Up to date')
+              : `v${app.appInfo?.version ?? '1.0.0'}`}
+        </span>
+      </header>
+      <div class="panel-body">
+        <div class="tech-list">
+          <div class="tech-row">
+            <span class="tech-key">{t('Installed version')}</span>
+            <span class="tech-value">v{app.appInfo?.version ?? '1.0.0'}</span>
+          </div>
+          <div class="tech-row">
+            <span class="tech-key">{t('Latest version')}</span>
+            <span class="tech-value">{app.updateInfo ? `v${app.updateInfo.latestVersion}` : '—'}</span>
+          </div>
+          <div class="tech-row">
+            <span class="tech-key">{t('Source')}</span>
+            <span class="tech-value">github.com/waterhub-owner/abj-presence</span>
+          </div>
+        </div>
+        {#if app.updateInfo?.notes}
+          <pre class="update-notes">{app.updateInfo.notes}</pre>
+        {/if}
+        <div class="form-actions">
+          <button
+            type="button"
+            class="btn"
+            disabled={app.updateChecking}
+            onclick={() => void app.checkUpdates()}
+          >
+            <Icon name="refresh" size={12} class={app.updateChecking ? 'spin' : ''} />
+            {t('Check for updates')}
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            disabled={!app.updateInfo?.updateAvailable || !app.updateInfo?.assetName}
+            onclick={() => void app.installUpdate()}
+          >
+            <Icon name="external" size={12} /> {t('Update now')}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header class="panel-header">
+        <div class="panel-heading">
           <span class="panel-icon"><Icon name="power" size={14} /></span>
           <div>
             <h2 class="panel-title">{t("Startup \u0026 tray")}</h2>

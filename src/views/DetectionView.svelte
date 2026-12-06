@@ -1,25 +1,56 @@
 <script lang="ts">
   import { t } from '../lib/i18n.svelte';
+  import { onMount } from 'svelte';
   import Icon from '../components/Icon.svelte';
   import Toggle from '../components/Toggle.svelte';
+  import { api } from '../lib/api';
   import { app } from '../lib/store.svelte';
   import { formatClock, formatDateTime, relativeTime } from '../lib/format';
 
   let intervalDraft = $state(2000);
+  let processDraft = $state('');
+  let processError = $state<string | null>(null);
+  let runningProcesses = $state<string[]>([]);
+
+  onMount(() => {
+    void loadProcesses();
+  });
+
+  async function loadProcesses(): Promise<void> {
+    try {
+      runningProcesses = await api.listProcesses();
+    } catch {
+      runningProcesses = [];
+    }
+  }
 
   $effect(() => {
     const config = app.config;
-    if (config) intervalDraft = config.detection.intervalMs;
+    if (config) {
+      intervalDraft = config.detection.intervalMs;
+      processDraft = config.gameIdentity.processName;
+    }
   });
 
   const autoDetection = $derived(app.config?.detection.autoDetection ?? true);
   const process = $derived(app.status?.process);
   const monitor = $derived(app.status?.monitor);
   const identity = $derived(app.status?.identity);
-  const processName = $derived(identity?.processName ?? 'game_scarlett_master.exe');
+  const processName = $derived(identity?.processName ?? 'game.exe');
 
   async function commitInterval(): Promise<void> {
     await app.setDetectionInterval(intervalDraft);
+  }
+
+  async function commitProcess(): Promise<void> {
+    processError = null;
+    const value = processDraft.trim();
+    if (!value || !value.toLowerCase().endsWith('.exe') || /[\\/:]/.test(value)) {
+      processError = t('Use an executable name only, for example game.exe');
+      return;
+    }
+    if (!app.config) return;
+    await app.saveIdentityConfig({ ...app.config.gameIdentity, processName: value });
   }
 </script>
 
@@ -42,13 +73,55 @@
 
   <section class="panel" style="margin-bottom:13px;">
     <div class="panel-body">
+      <div class="select-row" style="padding-top:0;">
+        <div class="select-row-copy">
+          <div class="toggle-title">{t('Monitored process')}</div>
+          <div class="toggle-note">
+            {t('Exact executable name to detect, for example game.exe. ABJ never inspects other processes.')}
+          </div>
+          {#if processError}
+            <div class="field-error">{processError}</div>
+          {/if}
+        </div>
+        <div class="interval-control">
+          <input
+            class="input mono"
+            aria-label={t('Monitored process')}
+            list="process-options"
+            bind:value={processDraft}
+            placeholder="game.exe"
+            spellcheck="false"
+          />
+          <datalist id="process-options">
+            {#each runningProcesses as processOption (processOption)}
+              <option value={processOption}></option>
+            {/each}
+          </datalist>
+          <button
+            type="button"
+            class="btn btn-sm"
+            title={t('Refresh process list')}
+            aria-label={t('Refresh process list')}
+            onclick={() => void loadProcesses()}
+          >
+            <Icon name="refresh" size={11} />
+          </button>
+          <button
+            type="button"
+            class="btn btn-sm btn-primary"
+            disabled={app.isBusy('identity-config')}
+            onclick={() => void commitProcess()}
+          >
+            {t('Apply')}
+          </button>
+        </div>
+      </div>
       <div class="detection-hero">
         <div class="process-glyph" class:live={process?.running}>
           <Icon name="gamepad" size={25} />
         </div>
         <div class="detection-copy">
-          <div class="detection-name">
-            {processName}
+          <div class="detection-name">            {processName}
             <span class="badge" class:badge-success={process?.running}>
               {process?.running ? 'Running' : 'Not detected'}
             </span>

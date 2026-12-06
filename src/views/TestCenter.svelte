@@ -110,7 +110,7 @@
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
       <span class="badge">App ID {app.config?.discord.applicationId || app.config?.gameIdentity.discord.applicationId ? 'configured' : 'missing'}</span>
       <span class="badge" class:badge-success={app.processOnline}>
-        {app.status?.identity.processName ?? 'game_scarlett_master.exe'} {app.processOnline ? 'running' : 'idle'}
+        {app.status?.identity.processName ?? 'game.exe'} {app.processOnline ? 'running' : 'idle'}
       </span>
       <span class="badge" class:badge-success={app.discordConnected}>
         Handshake {app.discordConnected ? 'active' : 'inactive'}

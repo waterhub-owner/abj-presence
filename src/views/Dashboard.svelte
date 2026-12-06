@@ -84,7 +84,7 @@
         <p class="hero-description">{heroDescription}</p>
         <div class="hero-badges">
           <span class="badge" class:badge-success={identity?.processRunning}>
-            <Icon name="gamepad" size={10} /> {identity?.processName ?? 'game_scarlett_master.exe'}
+            <Icon name="gamepad" size={10} /> {identity?.processName ?? 'game.exe'}
             {identity?.processRunning ? 'running' : 'idle'}
           </span>
           <span class="badge" class:badge-success={app.discordConnected}>
@@ -94,7 +94,7 @@
             <Icon name="activity" size={10} /> RPC {rpcLabel}
           </span>
           <span class="badge">
-            <Icon name="spark" size={10} /> {identity?.gameName ?? 'Grand Theft Auto VI'}
+            <Icon name="spark" size={10} /> {identity?.gameName ?? 'Example Game'}
           </span>
         </div>
         <div class="hero-actions">
@@ -141,7 +141,7 @@
       <div class="metric-value">
         {identity?.enabled ? (sessionActive ? 'Session active' : 'Armed') : 'Disabled'}
       </div>
-      <div class="metric-meta">{identity?.identityId ?? 'abj.gta6'}</div>
+      <div class="metric-meta">{identity?.identityId ?? 'abj.example'}</div>
     </article>
     <article class="metric-card">
       <div class="metric-top">
@@ -205,7 +205,7 @@
           <div class="activity-row">
             <span class="activity-marker"><Icon name="gamepad" size={13} /></span>
             <div class="activity-copy">
-              <div class="activity-title">{identity?.processName ?? 'game_scarlett_master.exe'} process</div>
+              <div class="activity-title">{identity?.processName ?? 'game.exe'} process</div>
               <div class="activity-detail">
                 {identity?.processRunning
                   ? `Detected with PID ${identity.processPid}`

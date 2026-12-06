@@ -127,10 +127,11 @@
           </div>
         </div>
         <div class="credit-block">
-          <div class="credit-title">Grand Theft Auto VI</div>
+          <div class="credit-title">Third-party names</div>
           <div class="credit-copy">
-            ABJ is not affiliated with Rockstar Games or Take-Two Interactive. The
-            game name is a user-configured identity label; no game files are accessed or modified.
+            Game names, logos and trademarks belong to their respective owners. ABJ only uses
+            the identity labels and executable names configured by the user; no game files are
+            accessed or modified.
           </div>
         </div>
       </div>
