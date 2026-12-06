@@ -2827,3 +2827,19 @@ html.reduced-effects *::after {
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }
+
+.update-notes {
+  max-height: 140px;
+  padding: 10px 12px;
+  margin: 12px 0 0;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  line-height: 1.6;
+  color: #9aabc0;
+  white-space: pre-wrap;
+  user-select: text;
+  background: rgba(3, 7, 14, 0.42);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 9px;
+}

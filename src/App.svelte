@@ -88,7 +88,7 @@
           </span>
           <span class="status-rail-item optional">
             <Icon name="gamepad" size={10} />
-            {app.status?.identity?.processName ?? 'game_scarlett_master.exe'} {app.processOnline ? 'running' : 'idle'}
+            {app.status?.identity?.processName ?? 'game.exe'} {app.processOnline ? 'running' : 'idle'}
           </span>
           <span class="status-rail-item optional">
             <Icon name="discord" size={10} />
