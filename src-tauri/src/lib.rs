@@ -8,6 +8,7 @@ mod game_identity;
 mod logging;
 mod state;
 mod tray;
+mod updates;
 
 use std::sync::{atomic::Ordering, Arc, RwLock};
 
@@ -104,6 +105,9 @@ pub fn run() {
             commands::test_discord_connection,
             commands::preview_activity,
             commands::run_test_suite,
+            commands::list_processes,
+            commands::check_for_updates,
+            commands::install_update,
             commands::get_identity,
             commands::set_identity_enabled,
             commands::save_identity_config,

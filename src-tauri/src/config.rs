@@ -136,16 +136,16 @@ impl Default for GameIdentityConfig {
     fn default() -> Self {
         Self {
             enabled: true,
-            identity_id: "abj.gta6".into(),
-            game_name: "Grand Theft Auto VI".into(),
-            process_name: "game_scarlett_master.exe".into(),
+            identity_id: "abj.example".into(),
+            game_name: "Example Game".into(),
+            process_name: "game.exe".into(),
             discord: DiscordConfig {
                 application_id: String::new(),
-                activity_name: "Grand Theft Auto VI".into(),
-                details: "Playing Grand Theft Auto VI".into(),
-                state: "Vice City, Leonida".into(),
+                activity_name: "Example Game".into(),
+                details: "Playing Example Game".into(),
+                state: "In a session".into(),
                 large_image: String::new(),
-                large_text: "Grand Theft Auto VI".into(),
+                large_text: "Example Game".into(),
                 small_image: String::new(),
                 small_text: "Tracked by ABJ".into(),
                 show_timestamp: true,
@@ -225,7 +225,7 @@ pub enum ConfigError {
     InvalidInterval,
     #[error("{0} is required for the game identity")]
     InvalidIdentity(&'static str),
-    #[error("The monitored process must be an executable name such as game_scarlett_master.exe")]
+    #[error("The monitored process must be an executable name such as game.exe")]
     InvalidProcessName,
     #[error("The server link must be a valid https:// URL (max 512 characters)")]
     InvalidServerUrl,
@@ -438,9 +438,6 @@ pub fn migrate_legacy_data() -> Option<String> {
     let process = config.game_identity.process_name.to_ascii_lowercase();
     if process == "darner.exe" || process == "abj.exe" {
         config.game_identity.process_name = GameIdentityConfig::default().process_name;
-    }
-    if config.game_identity.identity_id == "darner.gta6" {
-        config.game_identity.identity_id = "abj.gta6".into();
     }
 
     if let Err(error) = save_to(&config_path(), &config) {

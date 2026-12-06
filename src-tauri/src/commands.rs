@@ -620,6 +620,50 @@ pub async fn run_test_suite(state: State<'_, AppState>) -> Result<Vec<TestResult
 }
 
 #[tauri::command]
+pub async fn check_for_updates(app: AppHandle) -> Result<crate::updates::UpdateInfo, String> {
+    let current = app.package_info().version.to_string();
+    tauri::async_runtime::spawn_blocking(move || crate::updates::check(&current))
+        .await
+        .map_err(|error| error.to_string())?
+}
+
+#[tauri::command]
+pub async fn install_update(app: AppHandle) -> Result<(), String> {
+    let current = app.package_info().version.to_string();
+    let path = tauri::async_runtime::spawn_blocking(move || {
+        let info = crate::updates::check(&current)?;
+        if !info.update_available {
+            return Err("ABJ is already up to date.".to_string());
+        }
+        let url = info
+            .asset_url
+            .ok_or_else(|| "The release does not include an installer yet.".to_string())?;
+        let name = info
+            .asset_name
+            .ok_or_else(|| "The release does not include an installer yet.".to_string())?;
+        crate::updates::download(&url, &name)
+    })
+    .await
+    .map_err(|error| error.to_string())??;
+
+    std::process::Command::new(&path)
+        .arg("/S")
+        .spawn()
+        .map_err(|error| format!("Could not start the installer: {error}"))?;
+
+    let app_handle = app.clone();
+    tauri::async_runtime::spawn(async move {
+        crate::quit_cleanly(&app_handle).await;
+    });
+    Ok(())
+}
+
+#[tauri::command]
+pub fn list_processes() -> Vec<String> {
+    ProcessDetector::new().list_processes()
+}
+
+#[tauri::command]
 pub fn get_identity(state: State<'_, AppState>) -> IdentitySnapshot {
     state.status_snapshot().identity
 }

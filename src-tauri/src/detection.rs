@@ -28,6 +28,19 @@ impl ProcessDetector {
         self.find_named("Medal.exe", false)
     }
 
+    pub fn list_processes(&mut self) -> Vec<String> {
+        self.system.refresh_processes(ProcessesToUpdate::All, true);
+        let mut names: Vec<String> = self
+            .system
+            .processes()
+            .values()
+            .map(|process| process.name().to_string_lossy().into_owned())
+            .collect();
+        names.sort_by_key(|name| name.to_ascii_lowercase());
+        names.dedup_by(|a, b| a.eq_ignore_ascii_case(b));
+        names
+    }
+
     pub fn find_named(&mut self, name: &str, exclude_own: bool) -> Option<ProcessInfo> {
         self.system.refresh_processes(ProcessesToUpdate::All, true);
         let own_pid = std::process::id();
