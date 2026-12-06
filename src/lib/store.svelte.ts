@@ -12,6 +12,7 @@ import type {
   TestResult,
   Toast,
   ToastKind,
+  UpdateInfo,
 } from './types';
 
 class AbjStore {
@@ -28,6 +29,8 @@ class AbjStore {
   busy = $state<Record<string, boolean>>({});
   lastTestResults = $state<TestResult[]>([]);
   testRunning = $state(false);
+  updateInfo = $state<UpdateInfo | null>(null);
+  updateChecking = $state(false);
 
   private unlisten: UnlistenFn[] = [];
   private initPromise: Promise<void> | null = null;
@@ -206,8 +209,36 @@ class AbjStore {
     }
   }
 
-  async checkMedal(): Promise<void> {
-    const result = await this.withBusy('medal', () => api.checkMedal());
+  async checkUpdates(): Promise<void> {
+    if (this.updateChecking) return;
+    this.updateChecking = true;
+    try {
+      const info = await api.checkForUpdates();
+      this.updateInfo = info;
+      this.notify(
+        info.updateAvailable ? 'info' : 'success',
+        info.updateAvailable
+          ? `ABJ ${info.latestVersion} is available`
+          : 'ABJ is up to date',
+      );
+    } catch (error) {
+      this.notify('error', 'Could not check for updates', errorMessage(error));
+    } finally {
+      this.updateChecking = false;
+    }
+  }
+
+  async installUpdate(): Promise<void> {
+    if (!this.updateInfo?.updateAvailable) return;
+    try {
+      await api.installUpdate();
+      this.notify('info', 'Updating ABJ', 'The application will restart with the new version.');
+    } catch (error) {
+      this.notify('error', 'Update failed', errorMessage(error));
+    }
+  }
+
+  async checkMedal(): Promise<void> {    const result = await this.withBusy('medal', () => api.checkMedal());
     if (!result) return;
     this.notify(
       result.running ? 'success' : result.installed ? 'info' : 'error',

@@ -7,6 +7,22 @@ import type { Language } from './types';
  */
 const es: Record<string, string> = {
   ".": ".",
+  "Loading identity configuration…": "Cargando configuración de identidad…",
+  Updates: "Actualizaciones",
+  "GitHub releases": "Releases de GitHub",
+  "Up to date": "Actualizado",
+  "Installed version": "Versión instalada",
+  "Latest version": "Última versión",
+  Source: "Origen",
+  "Check for updates": "Buscar actualizaciones",
+  "Update now": "Actualizar ahora",
+  "Refresh process list": "Actualizar lista de procesos",
+  "Monitored process": "Proceso a detectar",
+  "Exact executable name to detect, for example game.exe. ABJ never inspects other processes.":
+    "Nombre exacto del ejecutable a detectar, por ejemplo game.exe. ABJ nunca inspecciona otros procesos.",
+  Apply: "Aplicar",
+  "Use an executable name only, for example game.exe":
+    "Usa solo el nombre del ejecutable, por ejemplo game.exe",
   Language: "Idioma",
   "Interface language. Technical log details remain in English.":
     "Idioma de la interfaz. Los detalles técnicos de los registros permanecen en inglés.",
@@ -28,8 +44,9 @@ const es: Record<string, string> = {
   "ABJ cannot start or verify Medal recording":
     "ABJ no puede iniciar ni verificar la grabación de Medal",
   "ABJ could not start": "ABJ no pudo iniciarse",
-  "ABJ is not affiliated with Rockstar Games or Take-Two Interactive. The game name is a user-configured identity label; no game files are accessed or modified.":
-    "ABJ no está afiliado a Rockstar Games ni a Take-Two Interactive. El nombre del juego es una etiqueta de identidad configurada por el usuario; no se accede ni se modifican archivos del juego.",
+  "Third-party names": "Nombres de terceros",
+  "Game names, logos and trademarks belong to their respective owners. ABJ only uses the identity labels and executable names configured by the user; no game files are accessed or modified.":
+    "Los nombres, logos y marcas de los juegos pertenecen a sus respectivos propietarios. ABJ solo usa las etiquetas de identidad y nombres de ejecutable configurados por el usuario; no se accede ni se modifican archivos de juego.",
   About: "Acerca de",
   "Accent color": "Color de acento",
   "Accent color and motion": "Color de acento y movimiento",
@@ -184,7 +201,8 @@ const es: Record<string, string> = {
   "Pick any color. It is validated as #RRGGBB and saved to AppData.":
     "Elige cualquier color. Se valida como #RRGGBB y se guarda en AppData.",
   Platform: "Plataforma",
-  "Playing Grand Theft Auto VI": "Jugando a Grand Theft Auto VI",
+  "Example Game": "Juego de ejemplo",
+  "Playing Example Game": "Jugando a un juego de ejemplo",
   "Prefer Medal": "Preferir Medal",
   Preferences: "Preferencias",
   "Previous session ended": "Sesión anterior finalizada",
@@ -265,8 +283,8 @@ const es: Record<string, string> = {
   "Uses the real session start time.": "Usa la hora real de inicio de la sesión.",
   "Verified state from the Rust backend": "Estado verificado por el backend Rust",
   "What ABJ does and does not do": "Lo que ABJ hace y no hace",
-  "When someone clicks your activity in Discord, this link opens as a button. It must start with https:// and point to your GTA server (Discord invite, server page or launcher).":
-    "Cuando alguien pulsa tu actividad en Discord, este enlace se abre como botón. Debe empezar por https:// y apuntar a tu servidor de GTA (invitación de Discord, página del servidor o launcher).",
+  "When someone clicks your activity in Discord, this link opens as a button. It must start with https:// and point to your game server (Discord invite, server page or launcher).":
+    "Cuando alguien pulsa tu actividad en Discord, este enlace se abre como botón. Debe empezar por https:// y apuntar al servidor de tu juego (invitación de Discord, página del servidor o launcher).",
   "Window capture": "Captura de ventana",
   "Windows integration": "Integración con Windows",
   Workspace: "Espacio de trabajo",

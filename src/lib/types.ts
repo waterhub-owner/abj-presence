@@ -133,6 +133,17 @@ export interface IdentitySnapshot {
   lastError: string | null;
 }
 
+export interface UpdateInfo {
+  currentVersion: string;
+  latestVersion: string;
+  updateAvailable: boolean;
+  releaseUrl: string;
+  notes: string;
+  assetName: string | null;
+  assetUrl: string | null;
+  publishedAt: string | null;
+}
+
 export interface RuntimeStatus {
   process: ProcessStatus;
   discord: DiscordStatus;

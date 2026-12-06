@@ -9,6 +9,7 @@ import type {
   MedalIntegration,
   RuntimeStatus,
   TestResult,
+  UpdateInfo,
 } from './types';
 
 function call<T>(command: string, args?: Record<string, unknown>): Promise<T> {
@@ -29,6 +30,9 @@ export const api = {
   testDiscord: () => call<TestResult>('test_discord_connection'),
   previewActivity: () => call<TestResult>('preview_activity'),
   runTestSuite: () => call<TestResult[]>('run_test_suite'),
+  listProcesses: () => call<string[]>('list_processes'),
+  checkForUpdates: () => call<UpdateInfo>('check_for_updates'),
+  installUpdate: () => call<void>('install_update'),
   getIdentity: () => call<IdentitySnapshot>('get_identity'),
   setIdentityEnabled: (enabled: boolean) =>
     call<RuntimeStatus>('set_identity_enabled', { enabled }),
